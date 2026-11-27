@@ -392,7 +392,8 @@ class BuyScraper:
             box = heading.find_parent(class_='secTitleOuterK') or heading
             body = box.find_next_sibling('div')
             if body:
-                tags = [self.clean_text(t) for t in body.get_text(' ').split('/')]
+                # 标签之间的「/」两侧有换行或空格；标签自带的「/」（BELS/省エネ…）两侧没有，不能拆
+                tags = [self.clean_text(t) for t in re.split(r'\s+/\s+', body.get_text(' '))]
                 tags = [t for t in tags if t]
                 if tags:
                     return tags

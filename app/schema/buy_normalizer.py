@@ -150,6 +150,10 @@ def normalize_buy_fields(data: Dict[str, Any], raw: Dict[str, Any], ptype: Prope
                 put('detail.orientation', m.group(1))
                 break
 
+    # 「特徴ピックアップ」逐条原样输出：买房页没有「部屋の特徴・設備」，设备只在这里（日宜找房据此匹配配套设施）。
+    # BuyPropertyData 用「 / 」连接；标签自带的「/」（BELS/省エネ基準…）两侧没有空格，按「 / 」拆不会拆坏
+    put('amenities.pickup_tags', [t.strip() for t in _text(raw, '特徴ピックアップ').split(' / ') if t.strip()])
+
     # 建成（预计完成）年月：保留原文，后台按「YYYY年M月」解析
     built = _text(raw, '完成時期(築年月)', '築年月')
     completion = None

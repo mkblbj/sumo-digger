@@ -58,6 +58,7 @@
     "_url": "https://suumo.jp/ms/chuko/tokyo/sc_taito/nc_21853112/",
     "ai.description_candidates": null,
     "amenities.facilities": [],
+    "amenities.pickup_tags": [],
     "analysis.acquisition_tax": null,
     "analysis.annual_rent_income": null,
     "analysis.annual_roi_pct": null,

@@ -186,6 +186,7 @@ MANSION_SECTIONS: List[Section] = [
     ]),
     Section("物件配套", [
         Field("配套设施", "amenities.facilities", "array<string>", "scrape"),
+        Field("特征标签", "amenities.pickup_tags", "array<string>", "scrape"),
     ]),
     Section("周边配套", [
         Field("学校", "poi.schools", "array<object>", "ai_query"),
@@ -286,6 +287,7 @@ HOUSE_SECTIONS: List[Section] = [
     ]),
     Section("物件配套", [
         Field("配套设施", "amenities.facilities", "array<string>", "scrape"),
+        Field("特征标签", "amenities.pickup_tags", "array<string>", "scrape"),
     ]),
     Section("周边配套", [
         Field("学校", "poi.schools", "array<object>", "ai_query"),
@@ -381,6 +383,7 @@ INVESTMENT_SECTIONS: List[Section] = [
     ]),
     Section("物件配套", [
         Field("配套设施", "amenities.facilities", "array<string>", "scrape"),
+        Field("特征标签", "amenities.pickup_tags", "array<string>", "scrape"),
     ]),
     Section("周边配套", [
         Field("学校", "poi.schools", "array<object>", "ai_query"),
